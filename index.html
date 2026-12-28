@@ -1,3 +1,5 @@
+
+100%
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -8,7 +10,7 @@
 <audio id="bgMusic" src="musica.mp3" preload="auto" loop></audio>
 <div class="envelope" id="envelope"><div class="env-inner"><div class="eyebrow">Você recebeu um convite especial</div><div class="seal">L</div><div class="sparkle">✧ · ✧</div><h2>Lavynia<br><span style="color:var(--gold)">15 anos</span></h2><p>Uma noite especial merece ser compartilhada com pessoas especiais.</p><button class="btn" id="openInvite">Abrir meu convite</button></div></div>
 <header class="top"><span>LAVYNIA · 15</span><button class="sound" id="soundBtn" aria-pressed="false" aria-label="Tocar música de fundo">▶ Play</button></header>
-<section class="hero" id="inicio"><div class="eyebrow">Uma noite para guardar na memória</div><h1>Lavynia</h1><div class="fifteen">15 ANOS</div><img class="hero-photo" src="lavynia_16.jpg" alt="Retrato da Lavynia"><p>Com muita alegria, quero convidar você para celebrar comigo um dos momentos mais especiais da minha vida.</p><div class="goldline"></div><div class="date">09 · 01 · 2027</div><div class="time">SÁBADO · ÀS 19H30</div><div class="countdown"><div><strong id="days">--</strong><span>Dias</span></div><div><strong id="hours">--</strong><span>Horas</span></div><div><strong id="minutes">--</strong><span>Minutos</span></div><div><strong id="seconds">--</strong><span>Segundos</span></div></div></section>
+<section class="hero" id="inicio"><div class="eyebrow">Uma noite para guardar na memória</div><h1>Lavynia</h1><div class="fifteen">15 ANOS</div><img class="hero-photo" src="lavynia_14.jpg" alt="Retrato da Lavynia"><p>Com muita alegria, quero convidar você para celebrar comigo um dos momentos mais especiais da minha vida.</p><div class="goldline"></div><div class="date">09 · 01 · 2027</div><div class="time">SÁBADO · ÀS 19H30</div><div class="countdown"><div><strong id="days">--</strong><span>Dias</span></div><div><strong id="hours">--</strong><span>Horas</span></div><div><strong id="minutes">--</strong><span>Minutos</span></div><div><strong id="seconds">--</strong><span>Segundos</span></div></div></section>
 <section class="section"><h2>Uma data especial</h2><div class="card"><div class="eyebrow">Você é nosso convidado</div><h2 style="margin:12px 0 6px">Chácara Estância Jardim</h2><p class="muted">Rua 1 – Residencial Nobreville</p><p class="muted">09 de janeiro de 2027 · 19h30</p><div class="actions"><a class="btn secondary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ch%C3%A1cara+Est%C3%A2ncia+Jardim+Rua+1+Residencial+Nobreville+Limeira+SP">Ver localização</a></div></div></section>
 <section class="section" id="historia"><h2>Nossa história</h2><p class="muted">De um pequeno começo a tantos sonhos pela frente.</p>
 <div class="slideshow">
@@ -35,7 +37,7 @@
 <section class="section" id="presenca"><h2>Você vem?</h2><div class="card rsvp"><p class="muted">Sua presença tornará esse dia ainda mais especial.</p><label class="muted" for="guestName">Nome do convidado</label><input id="guestName" placeholder="Digite seu nome" autocomplete="name"><div class="actions"><button class="btn" id="yes">Sim, estarei lá!</button><button class="btn secondary" id="no">Não poderei ir</button></div><div id="rsvpResult" class="notice" aria-live="polite"></div><div id="waAction" class="actions wa-link"></div><p class="notice">Ao responder, o WhatsApp será aberto com a mensagem pronta para <strong>+55 19 99853-4632</strong>.</p></div></section>
 <footer class="footer">Com carinho, Lavynia ♡<div class="admin" id="guestCode"></div></footer></main>
 <script>
-const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),token=params.get('c');$('guestCode').textContent=token?'Convite individual · '+token:'Prévia do convite';
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),token=params.get('c');$('guestCode').textContent=token?'Convite individual · '+token:'♡♡♡♡♡♡♡♡♡♡♡♡♡';
 const WHATSAPP_PHONE='5519998534632';
 const music=$('bgMusic'),soundBtn=$('soundBtn');music.volume=0.5;
 function updateSoundUI(){const isPlaying=!music.paused;soundBtn.textContent=isPlaying?'❚❚ Pause':'▶ Play';soundBtn.classList.toggle('playing',isPlaying);soundBtn.setAttribute('aria-pressed',String(isPlaying));soundBtn.setAttribute('aria-label',isPlaying?'Pausar música de fundo':'Tocar música de fundo')}
@@ -46,11 +48,29 @@ let slide=0;const slides=[...document.querySelectorAll('.slide')],dotsWrap=$('do
 const dots=slides.map((_,i)=>{const b=document.createElement('button');b.className='dot'+(i===0?' active':'');b.type='button';b.setAttribute('aria-label','Foto '+(i+1));b.onclick=()=>show(i);dotsWrap.appendChild(b);return b});
 function show(n){slide=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle('active',i===slide));dots.forEach((d,i)=>d.classList.toggle('active',i===slide))}
 $('next').onclick=()=>show(slide+1);$('prev').onclick=()=>show(slide-1);
-function buildWhatsappMessage(name,answer){const status=answer==='yes'?'CONFIRMO presença':'NÃO poderei comparecer';const lines=['*RSVP · 15 anos da Lavynia*','Convidado: '+name,'Resposta: '+status,'Data: 09/01/2027 às 19h30','Local: Chácara Estância Jardim – Limeira/SP'];if(token)lines.push('Convite: '+token);return lines.join('\n')}
+function buildWhatsappMessage(name,answer){const status=answer==='yes'?'CONFIRMO presença':'NÃO poderei comparecer';const lines=['*RSVP · 15 anos da Lavynia*','Convidado: '+name,'Resposta: '+status,'Data: 09/01/2027 às 19h30','Local: Chácara Estância Jardim, 15 – Limeira/SP'];if(token)lines.push('Convite: '+token);return lines.join('\n')}
 function respond(answer){const name=$('guestName').value.trim();if(!name){$('rsvpResult').textContent='Por favor, informe seu nome antes de responder.';$('guestName').focus();return}const rec={token:token||'preview',name,answer,createdAt:new Date().toISOString()};try{const k='lavynia15_preview_responses',data=JSON.parse(localStorage.getItem(k)||'[]');data.push(rec);localStorage.setItem(k,JSON.stringify(data))}catch(e){}const msg=buildWhatsappMessage(name,answer),waUrl='https://wa.me/'+WHATSAPP_PHONE+'?text='+encodeURIComponent(msg);$('rsvpResult').textContent=answer==='yes'?'Obrigado, '+name+'! Abrindo o WhatsApp para confirmar sua presença...':'Obrigado por avisar, '+name+'. Abrindo o WhatsApp para enviar sua resposta...';$('waAction').innerHTML='<a class="btn" target="_blank" rel="noopener" href="'+waUrl+'">Enviar no WhatsApp agora</a>';const opened=window.open(waUrl,'_blank','noopener,noreferrer');if(!opened){location.href=waUrl}}$('yes').onclick=()=>respond('yes');$('no').onclick=()=>respond('no');
 function countdown(){let d=Math.max(0,new Date('2027-01-09T19:30:00-03:00').getTime()-Date.now()),v=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(v[i]).padStart(2,'0'))}countdown();setInterval(countdown,1000);
-const missingImgs=[];
-function bindImageFallbacks(){document.querySelectorAll('img').forEach(img=>{const parentPhoto=img.closest('.photo');if(parentPhoto)parentPhoto.setAttribute('data-missing','Imagem não encontrada: '+img.getAttribute('src'));img.addEventListener('error',()=>{img.classList.add('broken');if(parentPhoto)parentPhoto.classList.add('broken');const file=img.getAttribute('src');if(file&&!missingImgs.includes(file))missingImgs.push(file);console.warn('Falha ao carregar imagem:',file);renderDebug()},{once:true})})}
+const missingImgs=[],altExts=['jpeg','JPG','png','webp'];
+function bindImageFallbacks(){
+  document.querySelectorAll('img').forEach(img=>{
+    const orig=img.getAttribute('src'),base=orig.replace(/\.[^.]+$/,''),parentPhoto=img.closest('.photo');
+    let tryIdx=0;
+    if(parentPhoto)parentPhoto.setAttribute('data-missing','Imagem não encontrada: '+orig);
+    img.addEventListener('error',()=>{
+      if(tryIdx<altExts.length){
+        const nextSrc=base+'.'+altExts[tryIdx++];
+        img.src=nextSrc;
+        return;
+      }
+      img.classList.add('broken');
+      if(parentPhoto)parentPhoto.classList.add('broken');
+      if(orig&&!missingImgs.includes(orig))missingImgs.push(orig);
+      console.warn('Falha ao carregar imagem:',orig);
+      renderDebug();
+    });
+  });
+}
 function renderDebug(){if(params.get('debug')!=='1')return;let box=$('imgDebug');if(!box){box=document.createElement('div');box.id='imgDebug';box.className='notice';box.style.cssText='margin:12px 22px;padding:12px;border:1px dashed var(--wine);border-radius:12px;background:#fff9;text-align:left';document.querySelector('main').appendChild(box)}box.innerHTML=missingImgs.length?'<strong>Imagens em falta ('+missingImgs.length+'):</strong><br>'+missingImgs.join('<br>'):'<strong>Diagnóstico:</strong> todas as imagens carregaram sem erro.'}
 bindImageFallbacks();window.addEventListener('load',renderDebug);
 </script></body></html>
